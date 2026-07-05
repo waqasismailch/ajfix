@@ -1,10 +1,15 @@
 import { Preferences } from '@capacitor/preferences';
 
-// PASTE your Google Apps Script Web App URL here after deploying Code.gs
-export const CONFIG_ENDPOINT = 'https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec';
+// PASTE your Google Apps Script Web App URL here after deploying Code.gs,
+// or set VITE_CONFIG_ENDPOINT in .env before building the APK.
+export const CONFIG_ENDPOINT =
+  (import.meta as any).env?.VITE_CONFIG_ENDPOINT ||
+  'https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec';
 
-// Fallback number used until the first successful fetch (also used if offline on first launch)
-export const DEFAULT_PHONE = '971500000000';
+// Fallback number used ONLY before first successful config fetch.
+// Set VITE_DEFAULT_PHONE in .env (digits only, e.g. 971501234567) to override.
+export const DEFAULT_PHONE =
+  (import.meta as any).env?.VITE_DEFAULT_PHONE || '971501234567';
 
 export type AppConfig = {
   phone: string;      // digits only, with country code, no +
